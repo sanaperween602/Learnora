@@ -2,7 +2,8 @@ const express=require("express");
 const userrouter = express.Router();
 const {userModel}=require("../db");
 const JWT=require("jsonwebtoken");
-const SECRET_USER_JWT="userpassword"
+
+const { SECRET_USER_JWT }=require("../config");
 
 userrouter.post("/signup",async function(req,res)
 {

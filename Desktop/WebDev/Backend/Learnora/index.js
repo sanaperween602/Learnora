@@ -1,4 +1,4 @@
-require('dotenv').config()
+require('dotenv').config();
 const express = require("express");
 const mongoose=require("mongoose");
 
@@ -12,7 +12,7 @@ app.use("/api/v1/course", courserouter);
 app.use("/api/v1/admin" , adminrouter);
 
  async function main(){
-  await  mongoose.connect("process.env.MONGO_URL")
+  await  mongoose.connect(process.env.MONGO_URL);
 
 app.listen(3000);
 console.log("listning to port 3000")

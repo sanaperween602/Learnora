@@ -1,9 +1,12 @@
 
 const express=require("express");
 const adminrouter=express.Router();
-const {adminModel}=require("../db");
+const {adminModel, courseModel}=require("../db");
 const JWT=require("jsonwebtoken");
-const SECRET_ADMIN_JWT="adminpassword"
+const { SECRET_ADMIN_JWT }=require('../config');
+const { adminmiddleware } = require("../middleware/admin");
+
+
 adminrouter.post("/signup",async function(req,res)
 {
    const {email, password ,firstname,lastname }=req.body;
@@ -44,22 +47,53 @@ else{
     })
 }
 })
-adminrouter.post("/course", function(req,res){
-
+adminrouter.post("/course", adminmiddleware ,async function(req,res){
+const adminid=req.userid;
+const { title, description , imageUrl,price}=req.body;
+const course =await courseModel.create({
+    title,
+    description,
+    imageUrl,
+    price,
+    creatorId:"adminId"
+})
 res.json({
-    msg:"make courses "
-})
-})
-adminrouter.put("/course", function(req,res){
 
-res.json({
-    msg:"change somthing in their courses "
+    msg:"courses created",
+    courseId:course._id
 })
 })
-adminrouter.get("/course/bulk", function(req,res){
+adminrouter.put("/course", adminmiddleware,async function(req,res){
 
+const adminid=req.userid;
+const { title, description , imageUrl,price, courseid }=req.body;
+const course =await courseModel.updateOne(
+       {
+        _id:courseid,
+        creatorid:adminid
+       },
+     {
+    title,
+    description,
+    imageUrl,
+    price
+})
 res.json({
-    msg:"see their courses in bulk "
+
+    msg:"courses updated",
+    courseId:course._id
+})
+})
+adminrouter.get("/course/bulk",adminmiddleware,async function(req,res){
+const adminid=req.userid;
+const course =await courseModel.find({
+creatorId:adminid
+})
+  
+res.json({
+
+    msg:"courses updated",
+    course
 })
 })
 module.exports={
