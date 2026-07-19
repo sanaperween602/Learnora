@@ -1,9 +1,10 @@
 const express=require("express");
 const userrouter = express.Router();
-const {userModel}=require("../db");
+const {userModel, purchesModel, courseModel}=require("../db");
 const JWT=require("jsonwebtoken");
 
 const { SECRET_USER_JWT }=require("../config");
+const { usermiddleware } = require("../middleware/user");
 
 userrouter.post("/signup",async function(req,res)
 {
@@ -45,10 +46,18 @@ else{
     })
 }
 })
-userrouter.get("/Purches", function(req,res){
+userrouter.get("/Purchases",usermiddleware, async function(req,res){
 //users parcheses course
+const userid=req.userid;
+const purchases=await purchesModel.find({
+    userid
+})
+const courseData=await courseModel.find({
+    _id:{$in: purchases.map(x=> x.courseid)}
+})
 res.json({
-    msg:"user purches "
+    purchases,
+    courseData
 })
 })
 module.exports = {

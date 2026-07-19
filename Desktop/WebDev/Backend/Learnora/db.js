@@ -24,8 +24,8 @@ const courseschema= new Schema({
  creatorId:ObjectId
 });
 const purchesschema= new Schema({
-userId:ObjectId,
-courseId:ObjectId
+userid:ObjectId,
+courseid:ObjectId
 })
 const userModel=mongoose.model("user",userschema);
 const adminModel=mongoose.model("admin",adminschema);
